@@ -15,16 +15,13 @@ import os
 
 import time
 
-
 from flask import session
 
 from multiprocessing import Process
 
-
 app = Flask(__name__)
 
-app.secret_key = secrets.token_hex() 
-
+app.secret_key = secrets.token_hex()
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -32,7 +29,6 @@ from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy import Column, Integer, ForeignKey, String
 
 from logging.config import dictConfig
-
 
 dictConfig({
     'version': 1,
@@ -58,12 +54,10 @@ dictConfig({
     }
 })
 
-
 # SQLite Database creation
 Base = declarative_base()
-engine = create_engine("sqlite:///weatherportal.db", echo=True, future=True,connect_args={'check_same_thread': False})
+engine = create_engine("sqlite:///weatherportal.db", echo=True, future=True, connect_args={'check_same_thread': False})
 DBSession = sessionmaker(bind=engine)
-
 
 # Cities names
 in_mem_cities = []
@@ -71,16 +65,12 @@ in_mem_cities = []
 # dict; {username: [{name:Austin, year:2023, month:08, params:[TMAX,TMIN]},{}]}
 in_mem_user_cities = {}
 
-
-
-
 class CityDetails:
     def __init__(self, name='', month='', year='', params=[]):
         self.name = name
         self.month = month
         self.year = year
         self.params = params
-   
 
 class Admin(Base):
     __tablename__ = 'admin'
@@ -92,14 +82,11 @@ class Admin(Base):
     def __repr__(self):
         return "<Admin(name='%s')>" % (self.name)
 
-    # Ref: https://stackoverflow.com/questions/5022066/how-to-serialize-sqlalchemy-result-to-json
     def as_dict(self):
         fields = {}
         for c in self.__table__.columns:
             fields[c.name] = getattr(self, c.name)
         return fields
-        #return {c.name: getattr(self, c.name) for c in self.__table__.columns}
-
 
 class User(Base):
     __tablename__ = 'user'
@@ -110,15 +97,11 @@ class User(Base):
     def __repr__(self):
         return "<User(name='%s')>" % (self.name)
 
-    # Ref: https://stackoverflow.com/questions/5022066/how-to-serialize-sqlalchemy-result-to-json
     def as_dict(self):
         fields = {}
         for c in self.__table__.columns:
-            #if c.name != 'password':
             fields[c.name] = getattr(self, c.name)
         return fields
-        #return {c.name: getattr(self, c.name) for c in self.__table__.columns}
-
 
 class City(Base):
     __tablename__ = 'city'
@@ -131,13 +114,11 @@ class City(Base):
     def __repr__(self):
         return "<City(name='%s')>" % (self.name)
 
-    # Ref: https://stackoverflow.com/questions/5022066/how-to-serialize-sqlalchemy-result-to-json
     def as_dict(self):
         fields = {}
         for c in self.__table__.columns:
             fields[c.name] = getattr(self, c.name)
         return fields
-
 
 class UserCity(Base):
     __tablename__ = 'usercity'
@@ -151,13 +132,11 @@ class UserCity(Base):
     def __repr__(self):
         return "<UserCity(cityId='%d' userId='%d')>" % (self.cityId, self.userId)
 
-    # Ref: https://stackoverflow.com/questions/5022066/how-to-serialize-sqlalchemy-result-to-json
     def as_dict(self):
         fields = {}
         for c in self.__table__.columns:
             fields[c.name] = getattr(self, c.name)
         return fields
-
 
 class WeatherParameter(Base):
     __tablename__ = 'weatherparameter'
@@ -169,18 +148,15 @@ class WeatherParameter(Base):
     def __repr__(self):
         return "<WeatherParameter(name='%s')>" % (self.name)
 
-    # Ref: https://stackoverflow.com/questions/5022066/how-to-serialize-sqlalchemy-result-to-json
     def as_dict(self):
         fields = {}
         for c in self.__table__.columns:
             fields[c.name] = getattr(self, c.name)
         return fields
 
-
 weather_parameters_to_track = ['TMAX','TMIN','PRCP','SNOW']
 
 Base.metadata.create_all(engine)
-
 
 class ETL():
 
@@ -198,28 +174,30 @@ class ETL():
             city_name = city.name
             city_url = city.url
             r = requests.get(city_url)
-            # 1. Assignment 4 TODO: Check if the city has data available by checking for return code 404
+
+            # 1. Assignment 4: Check if the city has data available by checking for return code 404
+            if r.status_code == 404:
+                app.logger.info(f"[ETL] Skipping {city_name}: {city_url} returned 404 (no data).")
+                continue
+
             city_data = r.text
             data_dir = os.getcwd() + "/data"
             os.system("mkdir -p " + data_dir)
-            fp = open(data_dir + "/" + city_name,"w")
-            fp.write(city_data)
+            with open(os.path.join(data_dir, city_name), "w") as fp:
+                fp.write(city_data)
 
         dbsession = DBSession()
         for filename in os.listdir(os.getcwd() + "/data"):
             print("-------")
             print(filename)
             fPath = os.getcwd() + "/data/" + filename
-            fp = open(fPath,"r")
-            lines = fp.readlines()
+            with open(fPath, "r") as fp:
+                lines = fp.readlines()
             param_values = {}
-            #for l in range(0, len(lines)-2, 2):
             for l in range(0, len(lines)):
                 if l+1 > len(lines):
                     break
-                #line = lines[l] + lines[l+1]
                 line = lines[l]
-                #print(line)
                 parts = line.split(" ")
                 year_month_param = parts[0]
                 rest = year_month_param[11:]
@@ -227,19 +205,17 @@ class ETL():
                 month = rest[4:6]
                 param = rest[6:]
                 if param in weather_parameters_to_track:
-                    #print(year + " " + month + " " + param)
                     values1 = []
                     values = []
                     for i in range(len(parts)):
                         if i > 0:
                             part = parts[i].strip()
-                            if i%2 == 0:
+                            if i % 2 == 0:
                                 if part and (part != '0T' and part != '0P'):
                                     values1.append(part)
                     for j in range(0, len(values1), 2):
                         values.append(values1[j])
-                    param_values[year+"-"+month+"-"+param] = values
-            #print(param_values)
+                    param_values[year + "-" + month + "-" + param] = values
             for key, val in param_values.items():
                 valString = ','.join(val)
                 city = dbsession.query(City).filter_by(name=filename).first()
@@ -257,12 +233,15 @@ class ETL():
             self._load_data()
 
 etl = ETL()
+p = None  # background ETL process holder
 
-# Start the ETL process
-p = Process(target=etl.run)
-p.start()
-
-
+def start_etl():
+    """Start ETL in a background process safely (for macOS/Python 3.13 spawn semantics)."""
+    global p
+    if p is None or not p.is_alive():
+        p = Process(target=etl.run, daemon=True)
+        p.start()
+        app.logger.info("Background ETL process started (pid=%s).", p.pid)
 
 ## Admin REST API
 @app.route("/admin", methods=['POST'])
@@ -287,7 +266,6 @@ def add_admin():
 
     return admin.as_dict()
 
-
 @app.route("/admin")
 def get_admins():
     app.logger.info("Inside get_admins")
@@ -302,7 +280,6 @@ def get_admins():
     ret_obj['admins'] = admin_list
     return ret_obj
 
-
 @app.route("/admin/<id>")
 def get_admin_by_id(id):
     app.logger.info("Inside get_admin_by_id %s\n", id)
@@ -316,7 +293,6 @@ def get_admin_by_id(id):
         return Response(status, status=404)
     else:
         return admin.as_dict()
-
 
 @app.route("/admin/<id>", methods=['DELETE'])
 def delete_admin_by_id(id):
@@ -334,7 +310,6 @@ def delete_admin_by_id(id):
         session.commit()
         status = ("Admin with id {id} deleted.\n").format(id=id)
         return Response(status, status=200)
-
 
 ## User REST API
 @app.route("/users", methods=['POST'])
@@ -387,7 +362,6 @@ def get_user_by_id(id):
     else:
         return user.as_dict()
 
-
 @app.route("/users/<id>", methods=['DELETE'])
 def delete_user_by_id(id):
     app.logger.info("Inside delete_user_by_id %s\n", id)
@@ -404,7 +378,6 @@ def delete_user_by_id(id):
         session.commit()
         status = ("User with id {id} deleted.\n").format(id=id)
         return Response(status, status=200)
-
 
 ## City REST API
 @app.route("/admin/<admin_id>/cities", methods=['POST'])
@@ -435,7 +408,6 @@ def add_city(admin_id):
 
     return city.as_dict()
 
-
 @app.route("/admin/<admin_id>/cities", methods=['GET'])
 def get_cities(admin_id):
     app.logger.info("Inside get_cities")
@@ -455,7 +427,6 @@ def get_cities(admin_id):
         ret_obj['cities'] = city_list
         return ret_obj
 
-
 @app.route("/admin/<admin_id>/cities/<city_id>", methods=['GET'])
 def get_city(admin_id, city_id):
     app.logger.info("Inside get_city")
@@ -467,12 +438,11 @@ def get_city(admin_id, city_id):
         status = ("Admin with id {id} not found.\n").format(id=admin_id)
         return Response(status, status=404)
     else:
-        city = session.query(City).filter_by(adminId=admin.id,id=city_id).first()
+        city = session.query(City).filter_by(adminId=admin.id, id=city_id).first()
         if city == None:
             status = ("City with id {id} not found.\n ").format(id=city_id)
             return Response(status, status=404)
         return city.as_dict()
-
 
 ## User City REST API
 @app.route("/users/<user_id>/cities", methods=['POST'])
@@ -523,7 +493,7 @@ def get_city_by_name(user_id):
         status = ("City with name {name} not found.\n").format(name=city_name)
         return Response(status, status=404)
 
-    usercity = session.query(UserCity).filter_by(cityId=city.id,userId=user_id).first()
+    usercity = session.query(UserCity).filter_by(cityId=city.id, userId=user_id).first()
     if usercity == None:
         status = ("City with name {city_name} not being tracked by the user {user_name} .\n").format(city_name=city_name,
                 user_name=user.name)
@@ -535,7 +505,6 @@ def get_city_by_name(user_id):
     resp_json["name"] = city.name
     resp_json["weather_params"] = usercity.weather_params
     return resp_json
-
 
 def get_user_cities(dbsession, userid):
     cities = []
@@ -549,17 +518,20 @@ def get_user_cities(dbsession, userid):
             cities.append(city)
     return cities
 
-
-# 2. Assignment 4 
-# Query cities registered by admin 
-# Return the cities list where every entry will be a city dict of the form [city{'name'}:'Ausitn', city{'name'}: 'Dallas']
+# 2. Assignment 4
+# Query cities registered by admin
+# Return the cities list where every entry will be a city dict of the form [city{'name'}:'Austin', city{'name'}: 'Dallas']
 def get_admin_cities(dbsession):
     cities = []
-    city = {}
-    city['name'] = 'CHANGE THIS TO CITY added by ADMIN'
-    cities.append(city)
-    return cities 
-
+    admin = dbsession.query(Admin).first()
+    if not admin:
+        return cities
+    q = (dbsession.query(City)
+         .filter_by(adminId=admin.id)
+         .order_by(City.name.asc()))
+    for c in q.all():
+        cities.append({'name': c.name})
+    return cities
 
 @app.route("/status", methods=['GET'])
 def city_status():
@@ -567,7 +539,7 @@ def city_status():
     app.logger.info("Inside city_status")
     city_name = request.args.get('city').strip()
     app.logger.info("City status:" + city_name)
-    
+
     username = ''
     if 'username' in session:
         username = session['username']
@@ -585,6 +557,9 @@ def city_status():
             city_details = c
             break
 
+    if city_details is None:
+        return json.dumps({})
+
     op['name'] = city_details.name
     op['month'] = city_details.month
     op['year'] = city_details.year
@@ -592,29 +567,64 @@ def city_status():
     app.logger.info(op)
     return json.dumps(op)
 
-
-## 3. Assignment 4 
+## 3. Assignment 4
 ## Expected Output:
-### {'2023-08-TMAX': '411,406,400,406,411,406,411,411,422,417,422,411,411,411,389,400,433,411,400,417,-9999,-9999,-9999', '2023-08-TMIN': '256,261,256,261,256,256,256,256,250,256,261,267,261,250,267,228,250,250,239,256,-9999,-9999,-9999', '2023-08-PRCP': '-9999,-9999,-9999'}
+## {'2023-08-TMAX': '411,406,400,406,411,406,411,411,422,417,422,411,411,411,389,400,433,411,400,417,-9999,-9999,-9999', '2023-08-TMIN': '256,261,256,261,256,256,256,256,250,256,261,267,261,250,267,228,250,250,239,256,-9999,-9999,-9999', '2023-08-PRCP': '-9999,-9999,-9999'}
 @app.route("/weather_params", methods=['GET'])
 def city_status_graph():
     app.logger.info("Inside city_status")
-    city_name = request.args.get('city').strip()
+    city_name = request.args.get('city', '').strip()
     app.logger.info("City status:" + city_name)
-    
+
     username = ''
     if 'username' in session:
         username = session['username']
 
-    app.logger.info("Username:" + username + " City:" + city_name)    
+    app.logger.info("Username:" + username + " City:" + city_name)
+
+    dbsession = DBSession()
+
+    # Find city
+    city = dbsession.query(City).filter_by(name=city_name).first()
+    if city is None:
+        app.logger.info("City not found in DB")
+        return json.dumps({})
+
+    # Find user
+    user = dbsession.query(User).filter_by(name=username).first()
+    if user is None:
+        app.logger.info("User not found in DB")
+        return json.dumps({})
+
+    # Find this user's registration for this city (stores selected params + year/month)
+    reg = (dbsession.query(UserCity)
+           .filter_by(userId=user.id, cityId=city.id)
+           .order_by(UserCity.id.desc())
+           .first())
+    if reg is None:
+        app.logger.info("No registration for this user/city")
+        return json.dumps({})
+
+    # Selected params as CSV like "TMAX,TMIN,PRCP"
+    selected_params = []
+    if reg.weather_params:
+        selected_params = [p.strip() for p in reg.weather_params.split(',') if p.strip()]
+
+    year = (reg.year or '').strip()
+    month = (reg.month or '').strip()
 
     op = {}
-    op['TODO'] = 'Generate the Expected Output shown above.'
-
+    for p in selected_params:
+        key = f"{year}-{month}-{p}"
+        wp = (dbsession.query(WeatherParameter)
+              .filter_by(cityId=city.id, year_month_param=key)
+              .first())
+        if wp is not None and wp.values:
+            # values are stored as a comma-separated string of tenths
+            op[key] = wp.values
 
     app.logger.info(op)
     return json.dumps(op)
-
 
 ## Not needed
 @app.route("/addcity", methods=['POST','GET'])
@@ -627,6 +637,9 @@ def addcity():
     username = ''
     if 'username' in session:
         username = session['username']
+
+    dbsession = DBSession()
+    admin_cities = get_admin_cities(dbsession)  # compute admin cities for template
 
     user_cities = in_mem_cities
     return render_template('welcome.html',
@@ -641,7 +654,6 @@ def addcity():
             regForm_style="display:none;",
             status_style="display:block;")
 
-
 @app.route("/registercity", methods=['POST','GET'])
 def registercity():
     app.logger.info("Inside registercity")
@@ -649,7 +661,7 @@ def registercity():
     year = request.args.get('year').strip()
     month = request.args.get('month').strip()
 
-    user_weather_params = [] #weather_parameters_to_track = ['TMAX','TMIN','PRCP','SNOW']
+    user_weather_params = []  # weather_parameters_to_track = ['TMAX','TMIN','PRCP','SNOW']
     if 'max_temp' in request.args:
         user_weather_params.append('TMAX')
     if 'min_temp' in request.args:
@@ -673,7 +685,7 @@ def registercity():
         cities = dbsession.query(City).filter_by(name=city_name)
     except Exception as e:
         app.logger.info(e)
-    
+
     user = users.first()
     user_cities = get_user_cities(dbsession, user.id)
 
@@ -682,12 +694,12 @@ def registercity():
         my_cities = in_mem_user_cities[username]
     for c in in_mem_cities:
         if c.name == city_name:
-            city_details = CityDetails(name=city_name,year=year, month=month, params=user_weather_params)
+            city_details = CityDetails(name=city_name, year=year, month=month, params=user_weather_params)
             my_cities.append(city_details)
     in_mem_user_cities[username] = my_cities
 
     present = False
-    if cities.count() > 0: 
+    if cities and cities.count() > 0:
         for c in cities:
             if c.name == city_name:
                 present = True
@@ -700,7 +712,7 @@ def registercity():
         city = cities.first()
         presentcity = dbsession.query(UserCity).filter_by(userId=user.id, cityId=city.id)
         if presentcity.count() == 0:
-            usercity = UserCity(userId=user.id, cityId=city.id, year=year, month=month, 
+            usercity = UserCity(userId=user.id, cityId=city.id, year=year, month=month,
                                 weather_params=','.join(user_weather_params))
             dbsession.add(usercity)
             dbsession.commit()
@@ -714,7 +726,7 @@ def registercity():
                 name=username,
                 status_string="Registered city " + city_name + ".",
                 addButton_style="display:none;",
-                addCityForm_style="display:none;",                
+                addCityForm_style="display:none;",
                 regForm_style="display:none;",
                 status_style="display:block;")
     else:
@@ -729,14 +741,12 @@ def registercity():
                 regForm_style="display:none;",
                 status_style="display:block;")
 
-
-@app.route("/logout",methods=['GET'])
+@app.route("/logout", methods=['GET'])
 def logout():
     app.logger.info("Logout called.")
     session.pop('username', None)
     app.logger.info("Before returning...")
     return render_template('index.html')
-
 
 @app.route("/login", methods=['POST'])
 def login():
@@ -747,18 +757,17 @@ def login():
     session['username'] = username
 
     # 4. Assignment 4 - Check if user is present
-    # If user is not present render_template not-found.html by passing in the username
     dbsession = DBSession()
     users = dbsession.query(User).filter_by(name=username)
-    user_cities = []
-    if users.count() > 0:
-        user = users.first()
-        user_cities = get_user_cities(dbsession, user.id)
 
+    if users.count() == 0:
+        return render_template('not-found.html', username=username), 404
+
+    user = users.first()
+    user_cities = get_user_cities(dbsession, user.id)
 
     # 5. Assignment 4 - Return admin_cities
     admin_cities = get_admin_cities(dbsession)
-
 
     return render_template('welcome.html',
             welcome_message = "Personal Weather Portal",
@@ -771,12 +780,9 @@ def login():
             regForm_style="display:inline;",
             status_style="display:none;")
 
-
 @app.route("/")
 def index():
     return render_template('index.html')
-
-
 
 @app.route("/adminlogin", methods=['POST'])
 def adminlogin():
@@ -798,13 +804,16 @@ def adminlogin():
             regForm_style="display:none;",
             status_style="display:none;")
 
-
 @app.route("/adminindex")
 def adminindex():
     return render_template('adminindex.html')
 
 if __name__ == "__main__":
-
     app.debug = False
     app.logger.info('Portal started...')
-    app.run(host='0.0.0.0', port=5009) 
+
+    # Start ETL only when running as main to avoid macOS spawn errors
+    start_etl()
+
+    # Disable reloader to prevent double process spawn
+    app.run(host='0.0.0.0', port=5009, use_reloader=False)

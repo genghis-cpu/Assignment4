@@ -1,0 +1,712 @@
+BEGIN (implicit)
+PRAGMA main.table_info("admin")
+[raw sql] ()
+PRAGMA temp.table_info("admin")
+[raw sql] ()
+PRAGMA main.table_info("user")
+[raw sql] ()
+PRAGMA temp.table_info("user")
+[raw sql] ()
+PRAGMA main.table_info("city")
+[raw sql] ()
+PRAGMA temp.table_info("city")
+[raw sql] ()
+PRAGMA main.table_info("usercity")
+[raw sql] ()
+PRAGMA temp.table_info("usercity")
+[raw sql] ()
+PRAGMA main.table_info("weatherparameter")
+[raw sql] ()
+PRAGMA temp.table_info("weatherparameter")
+[raw sql] ()
+
+CREATE TABLE admin (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	password VARCHAR, 
+	PRIMARY KEY (id)
+)
+
+
+[no key 0.00003s] ()
+
+CREATE TABLE user (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	password VARCHAR, 
+	PRIMARY KEY (id)
+)
+
+
+[no key 0.00002s] ()
+
+CREATE TABLE city (
+	id INTEGER NOT NULL, 
+	name VARCHAR, 
+	url VARCHAR, 
+	"adminId" INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY("adminId") REFERENCES admin (id)
+)
+
+
+[no key 0.00002s] ()
+
+CREATE TABLE usercity (
+	id INTEGER NOT NULL, 
+	"cityId" INTEGER, 
+	"userId" INTEGER, 
+	year VARCHAR, 
+	month VARCHAR, 
+	weather_params VARCHAR, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY("cityId") REFERENCES city (id), 
+	FOREIGN KEY("userId") REFERENCES user (id)
+)
+
+
+[no key 0.00002s] ()
+
+CREATE TABLE weatherparameter (
+	id INTEGER NOT NULL, 
+	year_month_param VARCHAR, 
+	"values" VARCHAR, 
+	"cityId" INTEGER, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY("cityId") REFERENCES city (id)
+)
+
+
+[no key 0.00002s] ()
+COMMIT
+Portal started...
+ * Running on all addresses.
+   WARNING: This is a development server. Do not use it in a production deployment.
+ * Running on http://192.168.1.190:5009/ (Press CTRL+C to quit)
+BEGIN (implicit)
+PRAGMA main.table_info("admin")
+[raw sql] ()
+PRAGMA main.table_info("user")
+[raw sql] ()
+PRAGMA main.table_info("city")
+[raw sql] ()
+PRAGMA main.table_info("usercity")
+[raw sql] ()
+PRAGMA main.table_info("weatherparameter")
+[raw sql] ()
+COMMIT
+BEGIN (implicit)
+PRAGMA main.table_info("admin")
+[raw sql] ()
+PRAGMA main.table_info("user")
+[raw sql] ()
+PRAGMA main.table_info("city")
+[raw sql] ()
+PRAGMA main.table_info("usercity")
+[raw sql] ()
+PRAGMA main.table_info("weatherparameter")
+[raw sql] ()
+COMMIT
+Portal started...
+Background ETL process started (pid=12766).
+ * Running on all addresses.
+   WARNING: This is a development server. Do not use it in a production deployment.
+ * Running on http://192.168.1.190:5009/ (Press CTRL+C to quit)
+BEGIN (implicit)
+PRAGMA main.table_info("admin")
+[raw sql] ()
+PRAGMA main.table_info("user")
+[raw sql] ()
+PRAGMA main.table_info("city")
+[raw sql] ()
+PRAGMA main.table_info("usercity")
+[raw sql] ()
+PRAGMA main.table_info("weatherparameter")
+[raw sql] ()
+COMMIT
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[generated in 0.00045s] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[generated in 0.00022s] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.001072s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.001473s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.001821s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.002145s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.002453s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.002782s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.003075s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.004009s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.004307s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.004605s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.004908s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 0.00519s ago] ('Dallas', 1, 0)
+127.0.0.1 - - [10/Nov/2025 20:24:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 20:24:16] "GET /static/images/longhorn.png HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 20:24:16] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 10.02s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.02s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.03s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.03s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.03s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.03s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 10.03s ago] ('Dallas', 1, 0)
+Username:admin2
+Password:2
+BEGIN (implicit)
+SELECT count(*) AS count_1 
+FROM (SELECT user.id AS user_id, user.name AS user_name, user.password AS user_password 
+FROM user 
+WHERE user.name = ?) AS anon_1
+[generated in 0.00053s] ('admin2',)
+127.0.0.1 - - [10/Nov/2025 20:24:23] "[33mPOST /login HTTP/1.1[0m" 404 -
+127.0.0.1 - - [10/Nov/2025 20:24:23] "[36mGET /static/images/longhorn.png HTTP/1.1[0m" 304 -
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 20.05s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.05s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.05s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.05s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.05s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.05s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.05s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 20.06s ago] ('Dallas', 1, 0)
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 30.09s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.09s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 30.1s ago] ('Dallas', 1, 0)
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 40.11s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.11s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.12s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 40.12s ago] ('Dallas', 1, 0)
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 50.13s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.12s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 50.13s ago] ('Dallas', 1, 0)
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 60.15s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.14s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 60.15s ago] ('Dallas', 1, 0)
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 70.17s ago] ()
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.17s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.17s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Austin', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.18s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.19s ago] ('Dallas', 1, 0)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city 
+WHERE city.name = ?
+ LIMIT ? OFFSET ?
+[cached since 70.19s ago] ('Dallas', 1, 0)
+Inside ETL.
+BEGIN (implicit)
+SELECT city.id AS city_id, city.name AS city_name, city.url AS city_url, city."adminId" AS "city_adminId" 
+FROM city
+[cached since 80.2s ago] ()
